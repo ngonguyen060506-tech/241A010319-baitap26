@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - 241A010319</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f9;
+            color: #222;
+        }
+        nav {
+            background-color: #1f2937;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            background: #374151;
+            font-weight: bold;
+        }
+        nav a:hover {
+            background: #007bff;
+        }
+        .wrapper {
+            max-width: 820px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .profile img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #007bff;
+        }
+        h2 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        ul, ol {
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="trangchu.html">Trang chủ</a>
+        <a href="bt23.html">Bài tập 23</a>
+        <a href="bt23a.html">Bài tập 23a</a>
+        <a href="bt23b.html">Bài tập 23b</a>
+        <a href="241A010319-bt26.html">Bài tập 26</a>
+        <a href="#huong-dan">Hướng dẫn &amp; Mô tả Trò chơi</a>
+    </nav>
+
+    <div class="wrapper">
+        <div class="card profile">
+            <img src="avatar.jpg" alt="Hình ảnh sinh viên Ngô Nguyễn Thị Nguyên Nguyên">
+            <div>
+                <h2>Thông tin sinh viên</h2>
+                <p><strong>Họ tên:</strong> Ngô Nguyễn Thị Nguyên Nguyên</p>
+                <p><strong>Mã số SV:</strong> 241A010319</p>
+            </div>
+        </div>
+
+        <div id="huong-dan" class="card">
+            <h2>Hướng dẫn &amp; Mô tả Trò chơi</h2>
+            <p>
+                <strong>Mô tả trò chơi:</strong> Đây là trò chơi kiểm tra tốc độ phản xạ click chuột được nâng cấp từ bài 23a. Mục tiêu hình tròn sẽ xuất hiện và di chuyển ngẫu nhiên trong khung chơi; người chơi cần click trúng càng nhiều càng tốt trước khi hết thời gian.
+            </p>
+            <h3>Cách chơi &amp; Quy tắc thăng cấp:</h3>
+            <ol>
+                <li>Chọn thời gian đếm ngược (10s, 15s, 20s hoặc 30s), bấm <strong>Đổi màu nền ngẫu nhiên</strong> nếu muốn đổi màu nền hoặc bấm <strong>Người chơi</strong> để xem mã sinh viên.</li>
+                <li>Nhấn <strong>Bắt đầu chơi</strong> và click vào mục tiêu màu đỏ để ghi điểm.</li>
+                <li>Hệ thống có <strong>3 Levels</strong>: <em>Level 1 (Chậm)</em>, <em>Level 2 (Trung bình)</em> và <em>Level 3 (Nhanh)</em>. Khi đạt hơn 2/3 điểm tối đa của Level hiện tại, trò chơi sẽ tự động chuyển sang Level tiếp theo.</li>
+                <li>Khi đồng hồ về 0, thao tác bị khóa, hiển thị tổng điểm và lưu lại <strong>Top 5 người chơi tốt nhất</strong>.</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Game</title>
+</head>
+<body style="background:#0f172a; color:white; text-align:center; font-family:sans-serif;">
+  <h2>Điểm: <span id="diem">0</span> | Thời gian: <span id="thoigian">30</span>s</h2>
+  <button id="btnStart" style="padding:10px 20px; font-size:16px; cursor:pointer;">Bắt đầu trò chơi</button>
+  <br><br>
+  <div id="arena" style="position:relative; width:600px; height:400px; background:#1e293b; border:2px solid #38bdf8; margin:0 auto;">
+    <div id="target" style="position:absolute; width:40px; height:40px; background:red; border-radius:50%; display:none; cursor:pointer;"></div>
+  </div>
+
+  <script>
+    let score = 0, time = 30, playing = false, t1, t2;
+    const target = document.getElementById('target');
+
+    function move() {
+      target.style.left = Math.floor(Math.random() * 560) + 'px';
+      target.style.top = Math.floor(Math.random() * 360) + 'px';
+    }
+
+    document.getElementById('btnStart').onclick = function() {
+      score = 0; time = 30; playing = true;
+      document.getElementById('diem').innerText = score;
+      document.getElementById('thoigian').innerText = time;
+      target.style.display = 'block';
+      move();
+      clearInterval(t1); clearInterval(t2);
+      t1 = setInterval(move, 1000);
+      t2 = setInterval(() => {
+        time--;
+        document.getElementById('thoigian').innerText = time;
+        if (time <= 0) {
+          playing = false;
+          clearInterval(t1); clearInterval(t2);
+          target.style.display = 'none';
+          alert('Hết giờ! Tổng điểm: ' + score);
+        }
+      }, 1000);
+    };
+
+    target.onmousedown = function() {
+      if (!playing) return;
+      score++;
+      document.getElementById('diem').innerText = score;
+      move();
+      clearInterval(t1);
+      t1 = setInterval(move, 1000);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 26 - Game Kiểm Tra Tốc Độ (241A010319)</title>
+    <style>
+        /* Thiết lập chung cho toàn bộ trang web */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s ease;
+        }
+        /* Khung chứa chính của trò chơi */
+        .container {
+            max-width: 720px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .top-nav {
+            text-align: left;
+            margin-bottom: 10px;
+        }
+        .top-nav a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        select {
+            padding: 6px 10px;
+            font-size: 15px;
+            border-radius: 5px;
+        }
+        .info-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+            font-size: 17px;
+        }
+        .level-text {
+            color: #d9534f;
+        }
+        /* Khu vực khung chơi chứa mục tiêu click */
+        #gameArea {
+            width: 600px;
+            max-width: 100%;
+            height: 400px;
+            border: 2px solid #333;
+            margin: 15px auto;
+            position: relative;
+            background-color: #fafafa;
+            overflow: hidden;
+        }
+        /* Mục tiêu hình tròn để người chơi click */
+        #target {
+            width: 45px;
+            height: 45px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            position: absolute;
+            display: none;
+            cursor: pointer;
+        }
+        /* Bảng Top 5 người chơi tốt nhất */
+        .leaderboard {
+            margin-top: 20px;
+            text-align: left;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+        .leaderboard h3 {
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+        .leaderboard table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .leaderboard th, .leaderboard td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .leaderboard th {
+            background-color: #f0f4f8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <a href="trangchu.html">← Về Trang chủ</a>
+        </div>
+        <h1>GAME KIỂM TRA TỐC ĐỘ CLICK</h1>
+        <div class="toolbar">
+            <button id="btnChangeBg">Đổi màu nền ngẫu nhiên</button>
+            <button id="btnPlayer">Người chơi</button>
+        </div>
+        <div class="info-panel">
+            <div>
+                <label for="timeSelect">Thời gian (giây):</label>
+                <select id="timeSelect">
+                    <option value="10">10 giây</option>
+                    <option value="15">15 giây</option>
+                    <option value="20">20 giây</option>
+                    <option value="30" selected>30 giây</option>
+                </select>
+            </div>
+            <div>Thời gian còn lại: <span id="timeLeft">30</span>s</div>
+            <div>Cấp độ: <span id="levelDisplay" class="level-text">Level 1 (Chậm)</span></div>
+            <div>Điểm số: <span id="score">0</span></div>
+        </div>
+        <button id="btnStart">Bắt đầu chơi</button>
+        <div id="gameArea">
+            <div id="target"></div>
+        </div>
+
+        <div class="leaderboard">
+            <h3>🏆 Top 5 Người Chơi Tốt Nhất</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hạng</th>
+                        <th>Người chơi</th>
+                        <th>Điểm số</th>
+                        <th>Level đạt được</th>
+                    </tr>
+                </thead>
+                <tbody id="top5Body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const btnChangeBg = document.getElementById('btnChangeBg');
+        const btnPlayer = document.getElementById('btnPlayer');
+        const btnStart = document.getElementById('btnStart');
+        const timeSelect = document.getElementById('timeSelect');
+        const timeLeftDisplay = document.getElementById('timeLeft');
+        const levelDisplay = document.getElementById('levelDisplay');
+        const scoreDisplay = document.getElementById('score');
+        const gameArea = document.getElementById('gameArea');
+        const target = document.getElementById('target');
+        const top5Body = document.getElementById('top5Body');
+
+        const STUDENT_ID = '241A010319';
+        const STORAGE_KEY = 'top5Players_241A010319_bt26';
+
+        let score = 0;
+        let timeLeft = parseInt(timeSelect.value);
+        let currentLevel = 1;
+        let maxScoreLv1 = 10;
+        let maxScoreLv2 = 20;
+        let timerInterval = null;
+        let moveInterval = null;
+        let isPlaying = false;
+
+        // Cấu hình tốc độ nhảy mục tiêu theo từng Level (ms)
+        const levelSpeeds = {
+            1: { label: 'Level 1 (Chậm)', speed: 1100 },
+            2: { label: 'Level 2 (Trung bình)', speed: 750 },
+            3: { label: 'Level 3 (Nhanh)', speed: 450 }
+        };
+
+        timeLeftDisplay.textContent = timeLeft;
+
+        // 1. Đổi màu nền ngẫu nhiên
+        btnChangeBg.addEventListener('click', function() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        });
+
+        // 2. Hiển thị mã sinh viên
+        btnPlayer.addEventListener('click', function() {
+            alert('Mã số sinh viên của bạn là: ' + STUDENT_ID);
+        });
+
+        function moveTarget() {
+            const maxX = gameArea.clientWidth - target.offsetWidth;
+            const maxY = gameArea.clientHeight - target.offsetHeight;
+            const randomX = Math.floor(Math.random() * Math.max(0, maxX));
+            const randomY = Math.floor(Math.random() * Math.max(0, maxY));
+            target.style.left = randomX + 'px';
+            target.style.top = randomY + 'px';
+        }
+
+        function startMoveLoop() {
+            clearInterval(moveInterval);
+            moveTarget();
+            moveInterval = setInterval(function() {
+                if (!isPlaying) return;
+                moveTarget();
+            }, levelSpeeds[currentLevel].speed);
+        }
+
+        // Kiểm tra nâng Level khi đạt > 2/3 điểm max của Level hiện tại
+        function checkLevelUp() {
+            if (currentLevel === 1 && score > (2 / 3) * maxScoreLv1) {
+                currentLevel = 2;
+                levelDisplay.textContent = levelSpeeds[2].label;
+                startMoveLoop();
+            } else if (currentLevel === 2 && score > (2 / 3) * maxScoreLv2) {
+                currentLevel = 3;
+                levelDisplay.textContent = levelSpeeds[3].label;
+                startMoveLoop();
+            }
+        }
+
+        target.addEventListener('click', function() {
+            if (!isPlaying) return;
+            score++;
+            scoreDisplay.textContent = score;
+            checkLevelUp();
+            moveTarget();
+        });
+
+        // 3. Bắt đầu chơi với thời gian chạy ngược tùy chọn
+        btnStart.addEventListener('click', function() {
+            score = 0;
+            currentLevel = 1;
+            scoreDisplay.textContent = score;
+            levelDisplay.textContent = levelSpeeds[1].label;
+            isPlaying = true;
+
+            timeLeft = parseInt(timeSelect.value);
+            timeLeftDisplay.textContent = timeLeft;
+
+            // Mốc điểm tối đa tham chiếu theo thời gian chơi
+            maxScoreLv1 = Math.max(6, Math.round(timeLeft / 3));
+            maxScoreLv2 = Math.max(12, Math.round((timeLeft * 2) / 3));
+
+            btnStart.disabled = true;
+            timeSelect.disabled = true;
+            target.style.display = 'block';
+
+            startMoveLoop();
+
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                timeLeftDisplay.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    clearInterval(moveInterval);
+                    isPlaying = false;
+                    target.style.display = 'none';
+                    btnStart.disabled = false;
+                    timeSelect.disabled = false;
+                    alert('Hết giờ! Tổng số điểm bạn đạt được là: ' + score + ' (Level ' + currentLevel + ')');
+                    saveTop5(score, currentLevel);
+                }
+            }, 1000);
+        });
+
+        // 5. Lưu thông tin 5 người chơi tốt nhất
+        function saveTop5(finalScore, finalLevel) {
+            if (finalScore <= 0) return;
+            let playerName = prompt('Nhập tên hoặc MSSV để lưu Top 5:', STUDENT_ID);
+            if (!playerName || !playerName.trim()) {
+                playerName = STUDENT_ID;
+            }
+
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            list.push({
+                name: playerName.trim(),
+                score: finalScore,
+                level: 'Level ' + finalLevel
+            });
+
+            list.sort((a, b) => b.score - a.score);
+            const top5 = list.slice(0, 5);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(top5));
+            renderTop5();
+        }
+
+        function renderTop5() {
+            const top5 = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            top5Body.innerHTML = '';
+            if (top5.length === 0) {
+                top5Body.innerHTML = '<tr><td colspan="4">Chưa có kỷ lục nào</td></tr>';
+                return;
+            }
+            top5.forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>#${idx + 1}</td>
+                    <td>${item.name}</td>
+                    <td>${item.score}</td>
+                    <td>${item.level}</td>
+                `;
+                top5Body.appendChild(tr);
+            });
+        }
+
+        renderTop5();
+    </script>
+</body>
+</html>

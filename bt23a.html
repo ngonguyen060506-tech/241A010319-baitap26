@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 23a - Game Kiểm Tra Tốc Độ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>GAME KIỂM TRA TỐC ĐỘ CLICK</h1>
+        <div class="toolbar">
+            <button id="btnChangeBg">Đổi màu nền ngẫu nhiên</button>
+            <button id="btnPlayer">Người chơi</button>
+        </div>
+        <div class="info-panel">
+            <div>
+                <label for="timeSelect">Thời gian (giây):</label>
+                <select id="timeSelect">
+                    <option value="10">10 giây</option>
+                    <option value="15">15 giây</option>
+                    <option value="30">30 giây</option>
+                </select>
+            </div>
+            <div>Thời gian còn lại: <span id="timeLeft">10</span>s</div>
+            <div>Điểm số: <span id="score">0</span></div>
+        </div>
+        <button id="btnStart">Bắt đầu chơi</button>
+        <div id="gameArea">
+            <div id="target"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Thiết lập chung cho toàn bộ trang web */
+body {
+    font-family: Arial, sans-serif; /* Chọn font chữ Arial dễ đọc */
+    text-align: center; /* Căn giữa toàn bộ văn bản */
+    background-color: #f4f4f9; /* Màu nền mặc định ban đầu */
+    margin: 0; /* Xóa khoảng cách lề mặc định của trình duyệt */
+    padding: 20px; /* Tạo khoảng đệm 20px xung quanh nội dung */
+    transition: background-color 0.3s ease; /* Tạo hiệu ứng chuyển màu nền mượt mà trong 0.3 giây */
+}
+/* Khung chứa chính của trò chơi */
+.container {
+    max-width: 650px; /* Chiều rộng tối đa của khung là 650px */
+    margin: auto; /* Tự động căn giữa khung theo chiều ngang */
+    background: #ffffff; /* Nền khung màu trắng */
+    padding: 20px; /* Khoảng đệm bên trong khung */
+    border-radius: 10px; /* Bo tròn 4 góc khung */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Tạo hiệu ứng đổ bóng nhẹ */
+}
+/* Định dạng chung cho các nút bấm */
+button {
+    padding: 10px 15px; /* Độ lớn của nút (trên-dưới 10px, trái-phải 15px) */
+    font-size: 15px; /* Cỡ chữ trên nút */
+    cursor: pointer; /* Đổi con trỏ chuột thành hình bàn tay khi rê vào */
+    border: none; /* Bỏ đường viền mặc định */
+    border-radius: 5px; /* Bo tròn góc nút */
+    background-color: #007bff; /* Màu nền xanh dương */
+    color: white; /* Chữ màu trắng */
+    margin: 5px; /* Khoảng cách giữa các nút */
+}
+/* Hiệu ứng khi di chuột qua nút bấm */
+button:hover {
+    background-color: #0056b3; /* Đổi sang màu xanh đậm hơn */
+}
+/* Định dạng nút khi bị khóa (disabled) */
+button:disabled {
+    background-color: #cccccc; /* Đổi sang màu xám */
+    cursor: not-allowed; /* Đổi con trỏ chuột thành biểu tượng cấm */
+}
+/* Bảng hiển thị thông tin thời gian và điểm số */
+.info-panel {
+    display: flex; /* Sắp xếp các phần tử con nằm trên cùng một hàng ngang */
+    justify-content: space-around; /* Chia đều khoảng cách giữa các phần tử */
+    align-items: center; /* Căn giữa các phần tử theo chiều dọc */
+    margin: 15px 0; /* Tạo khoảng cách trên và dưới 15px */
+    font-weight: bold; /* In đậm chữ */
+    font-size: 18px; /* Cỡ chữ 18px */
+}
+/* Khu vực khung chơi chứa mục tiêu click */
+#gameArea {
+    width: 600px; /* Chiều rộng khung chơi 600px */
+    height: 400px; /* Chiều cao khung chơi 400px */
+    border: 2px solid #333; /* Viền khung dày 2px màu xám đậm */
+    margin: 15px auto; /* Căn giữa khung chơi */
+    position: relative; /* Làm mốc tọa độ chuẩn cho mục tiêu bên trong di chuyển */
+    background-color: #fafafa; /* Màu nền xám rất nhạt */
+    overflow: hidden; /* Ẩn phần dư nếu mục tiêu vô tình vượt ra ngoài khung */
+}
+/* Mục tiêu hình tròn để người chơi click */
+#target {
+    width: 45px; /* Chiều rộng mục tiêu 45px */
+    height: 45px; /* Chiều cao mục tiêu 45px */
+    background-color: #e74c3c; /* Màu đỏ nổi bật */
+    border-radius: 50%; /* Bo tròn 50% để tạo thành hình tròn */
+    position: absolute; /* Định vị tự do dựa theo khung #gameArea */
+    display: none; /* Mặc định ẩn đi khi chưa bấm Bắt đầu */
+    cursor: pointer; /* Con trỏ hình bàn tay khi chỉ vào mục tiêu */
+}
